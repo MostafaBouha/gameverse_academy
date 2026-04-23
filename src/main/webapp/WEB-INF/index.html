@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion</title>
+    <style>
+        /* ===== Styles repris et adaptés ===== */
+        .form-container {
+            border: 2px solid #333;
+            border-radius: 30px;
+            margin: 20px;
+            padding: 25px;
+            max-width: 850px;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            font-family: Arial, sans-serif;
+        }
+
+        .form-content {
+            display: flex;
+            gap: 40px;
+        }
+
+        form {
+            flex: 2;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: black;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+
+        .steps {
+            flex: 1;
+            background-color: #f8f9fa;
+            border-radius: 20px;
+            padding: 25px 20px;
+            border: 1px solid #dee2e6;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+        }
+
+        .progress-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 3px solid #333;
+        }
+
+        .progress-circle::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border-radius: 50%;
+            background: conic-gradient(#4CAF50 0deg 234deg, #e0e0e0 234deg 360deg);
+            mask: radial-gradient(circle at center, transparent 67%, black 68%);
+            -webkit-mask: radial-gradient(circle at center, transparent 67%, black 68%);
+        }
+
+        .percentage {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            z-index: 1;
+            background: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .steps-list {
+            width: 100%;
+        }
+
+        .steps-list div {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .greystep {
+            background-color: #e0e0e0;
+            font-weight: 500;
+        }
+
+        .steps-list p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .steps-list div:not(.greystep) {
+            color: #999;
+            background-color: #fafafa;
+        }
+
+        .steps-list div:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-content">
+            <!-- Formulaire de connexion simplifié -->
+            <form action="/LoginController" method="post" aria-label="Formulaire de connexion">
+                <div class="form-group">
+                    <label for="login">Nom d'utilisateur :</label>
+                    <input type="text" id="login" name="uname" required aria-required="true">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mot de passe :</label>
+                    <input type="password" id="password" name="psw" required aria-required="true">
+                </div>
+
+                <button type="submit">Se connecter</button>
+            </form>
+
+            <!-- Partie "steps" conservée (vous pouvez la modifier si besoin) -->
+            <div class="steps">
+                <div class="progress-circle">
+                    <span class="percentage">65%</span>
+                </div>
+
+                <div class="steps-list">
+                    <div class="greystep">
+                        <p>Create Account</p>
+                    </div>
+                    <div class="greystep">
+                        <p>Update Roadmap progress</p>
+                    </div>
+                    <div class="greystep">
+                        <p>Setup Public Profile</p>
+                    </div>
+                    <div>
+                        <p>Complete your first project</p>
+                    </div>
+                    <div>
+                        <p>Invite your Friends</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

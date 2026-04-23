@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            
+            /* Image de fond */
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            
+            /* Overlay sombre pour améliorer la lisibilité */
+            position: relative;
+        }
+
+        /* Overlay sombre (optionnel - pour mieux voir le formulaire) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5); /* Ajustez l'opacité selon votre image */
+            z-index: 0;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px); /* Effet de flou sur l'arrière-plan */
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            animation: slideUp 0.5s ease;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            outline: none;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input:hover {
+            border-color: #764ba2;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .footer-links {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(224, 224, 224, 0.5);
+        }
+
+        .footer-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: rgba(255, 238, 238, 0.9);
+            color: #c33;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+            border: 1px solid #c33;
+        }
+
+        .success-message {
+            background: rgba(238, 255, 238, 0.9);
+            color: #3c3;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+            border: 1px solid #3c3;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .form-container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>🔐 Connexion</h1>
+        
+        <!-- Messages d'alerte (cachés par défaut) -->
+        <div class="error-message" id="errorMessage">
+            ⚠️ Nom d'utilisateur ou mot de passe incorrect
+        </div>
+        <div class="success-message" id="successMessage">
+            ✅ Connexion réussie ! Redirection...
+        </div>
+
+        <!-- Formulaire de connexion -->
+        <form action="/GameverseAcademy/LoginController" method="post" id="loginForm">
+            <div class="form-group">
+                <label for="login">
+                    <span>👤</span> Nom d'utilisateur
+                </label>
+                <input type="text" 
+                       id="login" 
+                       name="uname" 
+                       required 
+                       aria-required="true"
+                       placeholder="Entrez votre nom d'utilisateur"
+                       autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    <span>🔒</span> Mot de passe
+                </label>
+                <input type="password" 
+                       id="password" 
+                       name="psw" 
+                       required 
+                       aria-required="true"
+                       placeholder="Entrez votre mot de passe"
+                       autocomplete="current-password">
+            </div>
+
+            <button type="submit">
+                Se connecter
+            </button>
+        </form>
+
+        <div class="footer-links">
+            <a href="#">Mot de passe oublié ?</a>
+            <a href="#">Créer un compte</a>
+        </div>
+    </div>
+
+    <script>
+        // Petit script pour gérer les messages (optionnel)
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            console.log('Tentative de connexion...');
+        });
+    </script>
+</body>
+</html>
